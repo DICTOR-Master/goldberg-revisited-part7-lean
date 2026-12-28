@@ -1,0 +1,4 @@
+.lake/
+docbuild/.lake/
+*.log
+__pycache__/

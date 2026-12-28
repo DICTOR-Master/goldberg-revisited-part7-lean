@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GoldbergRevisited.Dodecahedra.goldberg12Honey_eqCaps_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12Honey_eqCaps_image",
+    "GoldbergRevisited.Dodecahedra.goldberg12Honey_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12Honey_centralHalf",
+    "GoldbergRevisited.Dodecahedra.goldberg12IV_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12IV_image",
+    "GoldbergRevisited.Dodecahedra.goldberg12IV_zono_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12IV_zono4_image",
+    "GoldbergRevisited.Dodecahedra.goldberg12V_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12VI_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12VI_image",
+    "GoldbergRevisited.Dodecahedra.goldberg12VI0_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12VI0_image",
+    "GoldbergRevisited.Dodecahedra.goldberg12VIII_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12IX_fillsSpace"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

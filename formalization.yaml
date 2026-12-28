@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Goldberg's space-filling dodecahedra: the rebuilt families fill space"
+  description: >-
+    Michael Goldberg's list of the known convex space-filling dodecahedra
+    (1981), 12-I to 12-X-0. The honeycomb cells 12-II, 12-III, 12-VII with
+    centred caps (and their -0 forms with equal caps), 12-IV (as drawn and
+    as the type of all four-zone zonohedra), 12-V with equal caps, 12-VI,
+    12-VI-0, the half 12-VIII of the truncated octahedron and the third
+    12-IX of 16-I are rebuilt and proved to fill Euclidean 3-space for every
+    member of the stated families, in the strict sense of Parts I to VI.
+    The definitions and library of DICTO's entries for Parts I to VI are carried over
+    unchanged.
+  authors:
+    - "DICTO"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "DICTO"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C22", "52B10"]
+
+sources:
+  - title: "Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part VII: The Dodecahedra (in preparation)"
+    authors:
+      - "DICTO"
+    type: "paper"
+    location: "in preparation"
+    relationship: "formalizes"
+    note: >-
+      The space-filling results for the rebuilt dodecahedra, as stated in
+      the theorems below. Not formalised: 12-I (the cube capped by square pyramids on two opposite faces: not taken up in this entry); the honeycomb cells 12-II, 12-III, 12-VII and their -0 forms whose caps cross off the centre of the parallelogram (the Python study allows them; no tiling is proved, in Lean or in Python), and the -0 forms (H = 0) with unequal caps (the library's unequal-caps tiling needs a prism of positive height); 12-V with unequal caps and 12-V-0 (the library's trapezoid family has equal caps; one 12-V-0 member is proved in the Part V library, which is a separate copy of the Part IV library and is not carried here); 12-X and 12-X-0 (the union of four 7-XXIX or 7-XXIX-1 pieces: their grouping lives in the pinwheel arrangement with mirrored layers, which is checked in Python only; Lean needs a mirrored-layer pinwheel tiling, a lemma that a tiling whose tiles fall into groups of four gives a tiling by the unions, and a certificate that the union of the four hulls is the hull of its fourteen corners); the face counts and face kinds of every piece (exact Python checks of the study, newtypes_check.py and the per-symbol scripts); the identification of each rebuilt solid with Goldberg's drawing (drawing fits of the study); the ranges of the parameters for which a piece has exactly twelve faces (the theorems hold for every member of the stated families; the extra members are other convex solids); whether Goldberg's list is complete (open).
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "On the dodecahedral space-fillers"
+    authors:
+      - "M. Goldberg"
+    type: "paper"
+    location: "Geom. Dedicata 10 (1981) 79-89"
+    relationship: "formalizes"
+    note: >-
+      Goldberg's list of the space-filling dodecahedra and his
+      constructions, from which he concludes that each piece fills space.
+      They supply the pieces and the route of each proof.
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Formalised: goldberg12Honey_eqCaps_fillsSpace, goldberg12Honey_eqCaps_image, goldberg12Honey_fillsSpace, goldberg12Honey_centralHalf, goldberg12IV_fillsSpace, goldberg12IV_image, goldberg12IV_zono_fillsSpace, goldberg12IV_zono4_image, goldberg12V_fillsSpace, goldberg12VI_fillsSpace, goldberg12VI_image, goldberg12VI0_fillsSpace, goldberg12VI0_image, goldberg12VIII_fillsSpace, goldberg12IX_fillsSpace (namespace GoldbergRevisited.Dodecahedra).
+    Not formalised: 12-I (the cube capped by square pyramids on two opposite faces: not taken up in this entry); the honeycomb cells 12-II, 12-III, 12-VII and their -0 forms whose caps cross off the centre of the parallelogram (the Python study allows them; no tiling is proved, in Lean or in Python), and the -0 forms (H = 0) with unequal caps (the library's unequal-caps tiling needs a prism of positive height); 12-V with unequal caps and 12-V-0 (the library's trapezoid family has equal caps; one 12-V-0 member is proved in the Part V library, which is a separate copy of the Part IV library and is not carried here); 12-X and 12-X-0 (the union of four 7-XXIX or 7-XXIX-1 pieces: their grouping lives in the pinwheel arrangement with mirrored layers, which is checked in Python only; Lean needs a mirrored-layer pinwheel tiling, a lemma that a tiling whose tiles fall into groups of four gives a tiling by the unions, and a certificate that the union of the four hulls is the hull of its fourteen corners); the face counts and face kinds of every piece (exact Python checks of the study, newtypes_check.py and the per-symbol scripts); the identification of each rebuilt solid with Goldberg's drawing (drawing fits of the study); the ranges of the parameters for which a piece has exactly twelve faces (the theorems hold for every member of the stated families; the extra members are other convex solids); whether Goldberg's list is complete (open).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A Claude Code agent wrote the Lean statements and proofs in a terminal
+        session, compiling single files against Mathlib v4.35.0-rc2 and the
+        built library of the entries for Parts I to VI; plain Mathlib tactics.
+      cost:
+        wall_time: "28 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation"
+      prompting_notes: >-
+        DICTO set the project and the strict definition of filling space; the
+        agent reused the library's tilings (translation lattices, half and
+        third lemmas, linear images that commute with the motions).
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO directed the work; the Lean statements and proofs were written by
+    the agent. Every theorem was checked by #print axioms (only propext,
+    Classical.choice and Quot.sound). No independent human line-by-line
+    audit of the Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) Each symbol is given by explicit corners (or cutting planes) as a
+    parameterized family; some theorems hold on a larger set than the
+    twelve-faced members (every plane through an axis, every rise); the
+    extra members are other convex solids. (2) The honeycomb cells have one
+    rise per cap (equal in the u and v directions), as in the study's
+    construction. (3) 12-IV is stated for Goldberg's drawn form and for the
+    general zonotope of four segments. (4) FillsSpace allows any
+    isometries, reflections included.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement file was compared with the Part VII study. The paper has
+    not had human peer review.
+
+alignment:
+  namespace: "GoldbergRevisited.Dodecahedra"
+  statements:
+    - source: "Part VII, 12-II, 12-III, 12-VII with centred caps of equal rise, and their -0 forms (H = 0)"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12Honey_eqCaps_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, the same cells: every invertible linear image"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12Honey_eqCaps_image"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-II, 12-III, 12-VII with centred caps of any rises rt, rb > 0 (H > 0)"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12Honey_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, every half by a plane through the centre of a centred equal-caps honeycomb cell"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12Honey_centralHalf"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-IV as drawn: the rhombic dodecahedron with one zone lengthened by any factor lam > 0"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12IV_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, the same: every invertible linear image"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12IV_image"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-IV in normal form: the cube swept along any w = (p, q, r) with positive coordinates"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12IV_zono_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-IV, the type: the zonotope of g₁, g₂, g₃ (independent) and g₄ = a g₁ + b g₂ + c g₃, a, b, c > 0, and every invertible linear image"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12IV_zono4_image"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-V: every trapezoidal honeycomb cell with equal caps"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12V_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-VI: every double bee-cell 0 < d < L"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12VI_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, the same: every invertible linear image"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12VI_image"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-VI-0: every reduced double bee-cell"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12VI0_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, the same: every invertible linear image"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12VI0_image"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-VIII: the half of the truncated octahedron by the plane through the 4-fold axis with normal (-t, 1, 0), every t"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12VIII_fillsSpace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Part VII, 12-IX: the third of 16-I between half-planes at 120 degrees from its 3-fold axis, every t"
+      lean: "GoldbergRevisited.Dodecahedra.goldberg12IX_fillsSpace"
+      module: "Challenge"
+      status: "proved"
