@@ -9,6 +9,7 @@ public import GoldbergRevisited.P7Bee
 public import GoldbergRevisited.P7Honey
 public import GoldbergRevisited.P7X0
 public import GoldbergRevisited.P7X1
+public import GoldbergRevisited.P7XMedFace0
 
 @[expose] public section
 
@@ -16,7 +17,7 @@ public import GoldbergRevisited.P7X1
 # Goldberg Revisited, Part VII: Goldberg's space-filling dodecahedra fill space (proofs)
 
 Each theorem of `Challenge.lean`, stated word for word, proved from the library (`GoldbergRevisited/P7Zono.lean`,
-`P7Halves.lean`, `P7Bee.lean`, `P7Honey.lean`, `P7X0.lean`, `P7X1.lean`, the Part VI module `P6Bee0.lean` and the Part IV modules they import). The
+`P7Halves.lean`, `P7Bee.lean`, `P7Honey.lean`, `P7X0.lean`, `P7X1.lean`, `P7XMedGen.lean` to `P7XMedFace0.lean`, the Part VI module `P6Bee0.lean` and the Part IV modules they import). The
 definitions of `Challenge.lean` are those of `GoldbergRevisited/Statement.lean` (Parts I and II) and
 `GoldbergRevisited/Statement7.lean` (Part VII), word for word.
 -/
@@ -105,6 +106,32 @@ theorem goldberg12X_union {H : ℝ} (hH : 0 < H) :
 
 theorem goldberg12X_fillsSpace {H : ℝ} (hH : 0 < H) : FillsSpace (goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H) := by
   exact _root_.GoldbergRevisited.goldberg12X_fillsSpace hH
+
+theorem goldberg12X0_median_faces {f L : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (hL : 0 < L) :
+    FaceData (goldberg12X (1 - 2 * f) f L L) 11 12 21 [(4, 6), (3, 6)] [(4, 9), (3, 2)] := by
+  exact _root_.GoldbergRevisited.goldberg12X0_median_faces hf0 hf1 hL
+
+theorem goldberg12X0_median_union {f L : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hL : 0 < L) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 - 2 * f) f L L = ⋃ i, g i '' pinTri f 0 L ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri f 0 L)) (interior (g j '' pinTri f 0 L)) := by
+  exact _root_.GoldbergRevisited.goldberg12X0_median_union hf0 hf1 hL
+
+theorem goldberg12X0_median_fillsSpace {f L : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hL : 0 < L) :
+    FillsSpace (goldberg12X (1 - 2 * f) f L L) := by
+  exact _root_.GoldbergRevisited.goldberg12X0_median_fillsSpace hf0 hf1 hL
+
+theorem goldberg12X_median_faces {f L d : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (hd : 0 < d) (hdL : d < L) :
+    FaceData (goldberg12X (1 - 2 * f) f L d) 14 12 24 [(4, 12)] [(4, 6), (3, 8)] := by
+  exact _root_.GoldbergRevisited.goldberg12X_median_faces hf0 hf1 hd hdL
+
+theorem goldberg12X_median_union {f L d : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hd : 0 < d) (hdL : d < L) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 - 2 * f) f L d = ⋃ i, g i '' pinTri f (L - d) d ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri f (L - d) d)) (interior (g j '' pinTri f (L - d) d)) := by
+  exact _root_.GoldbergRevisited.goldberg12X_median_union hf0 hf1 hd hdL.le
+
+theorem goldberg12X_median_fillsSpace {f L d : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hd : 0 < d) (hdL : d < L) :
+    FillsSpace (goldberg12X (1 - 2 * f) f L d) := by
+  exact _root_.GoldbergRevisited.goldberg12X_median_fillsSpace hf0 hf1 hd hdL.le
 
 end Dodecahedra
 

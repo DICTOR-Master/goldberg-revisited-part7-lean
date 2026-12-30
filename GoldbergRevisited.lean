@@ -25,3 +25,10 @@ public import GoldbergRevisited.P7XFace0
 public import GoldbergRevisited.P7XFace1
 public import GoldbergRevisited.P7X0
 public import GoldbergRevisited.P7X1
+public import GoldbergRevisited.P7XMedGen
+public import GoldbergRevisited.P7XMedTile
+public import GoldbergRevisited.P7XMedCut
+public import GoldbergRevisited.P7XMedFill
+public import GoldbergRevisited.P7XMedFace1
+public import GoldbergRevisited.P7XMedFace0
+public import GoldbergRevisited.P7XMedControl

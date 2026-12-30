@@ -1,5 +1,6 @@
 import Solution
 import GoldbergRevisited.P7XControl
+import GoldbergRevisited.P7XMedControl
 
 /-! Axioms of every compared theorem (Solution.lean) and of the controls; regenerate with
 . -/
@@ -25,6 +26,17 @@ import GoldbergRevisited.P7XControl
 #print axioms GoldbergRevisited.Dodecahedra.goldberg12X_faces
 #print axioms GoldbergRevisited.Dodecahedra.goldberg12X_union
 #print axioms GoldbergRevisited.Dodecahedra.goldberg12X_fillsSpace
+#print axioms GoldbergRevisited.Dodecahedra.goldberg12X0_median_faces
+#print axioms GoldbergRevisited.Dodecahedra.goldberg12X0_median_union
+#print axioms GoldbergRevisited.Dodecahedra.goldberg12X0_median_fillsSpace
+#print axioms GoldbergRevisited.Dodecahedra.goldberg12X_median_faces
+#print axioms GoldbergRevisited.Dodecahedra.goldberg12X_median_union
+#print axioms GoldbergRevisited.Dodecahedra.goldberg12X_median_fillsSpace
 #print axioms GoldbergRevisited.xBadCert_check_false
 #print axioms GoldbergRevisited.x1Cert_check
 #print axioms GoldbergRevisited.x0Cert_check
+#print axioms GoldbergRevisited.mx_control_wrong_gap
+#print axioms GoldbergRevisited.mx_union
+#print axioms GoldbergRevisited.isTiling_of_groups
+#print axioms GoldbergRevisited.hull_cut_mirror
+#print axioms GoldbergRevisited.mx_isTiling

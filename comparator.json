@@ -22,7 +22,13 @@
     "GoldbergRevisited.Dodecahedra.goldberg12X0_fillsSpace",
     "GoldbergRevisited.Dodecahedra.goldberg12X_faces",
     "GoldbergRevisited.Dodecahedra.goldberg12X_union",
-    "GoldbergRevisited.Dodecahedra.goldberg12X_fillsSpace"
+    "GoldbergRevisited.Dodecahedra.goldberg12X_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12X0_median_faces",
+    "GoldbergRevisited.Dodecahedra.goldberg12X0_median_union",
+    "GoldbergRevisited.Dodecahedra.goldberg12X0_median_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12X_median_faces",
+    "GoldbergRevisited.Dodecahedra.goldberg12X_median_union",
+    "GoldbergRevisited.Dodecahedra.goldberg12X_median_fillsSpace"
   ],
   "definition_names": [],
   "permitted_axioms": [

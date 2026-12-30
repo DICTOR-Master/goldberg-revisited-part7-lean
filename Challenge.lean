@@ -17,7 +17,8 @@ cut off by planes through its centre, rebuilt from Goldberg's constructions (def
 zone of the rhombic dodecahedron, and every zonotope of four segments in general position), 12-V with equal caps, 12-VI and
 12-VI-0 (with every linear image), and the half 12-VIII and the third 12-IX for every plane of their families. 12-X-0 and 12-X (Goldberg's reduced and
 modified type-3 hexagonal prisms) are stated at his drawn inner point `(1/4, 1/2, 1/4)` for every height (12-X with
-`d/L = 2/3`): their face data, each as the union of four congruent copies of Part IV's piece `pinTri`, and filling space. The
+`d/L = 2/3`), and for every inner point `(f, 1 - 2f, f)` on the median from `E₂` (every height and, for 12-X, every
+`0 < d < L`): their face data, each as the union of four congruent copies of Part IV's piece `pinTri`, and filling space. The
 definitions block begins with the Part I and Part II definitions, unchanged, because the statements use `Space`,
 `FillsSpace` and helpers from them.
 -/
@@ -603,6 +604,42 @@ theorem goldberg12X_union {H : ℝ} (hH : 0 < H) :
 
 /-- **12-X fills space** -/
 theorem goldberg12X_fillsSpace {H : ℝ} (hH : 0 < H) : FillsSpace (goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H) := by
+  sorry
+
+/-- **12-X-0 with the inner point `(f, 1 - 2f, f)` on the median, every `0 < f < 1/2`, every height**: 11 corners, 12 faces,
+21 edges; six quadrilaterals and six triangles; nine corners on four faces and two on three -/
+theorem goldberg12X0_median_faces {f L : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (hL : 0 < L) :
+    FaceData (goldberg12X (1 - 2 * f) f L L) 11 12 21 [(4, 6), (3, 6)] [(4, 9), (3, 2)] := by
+  sorry
+
+/-- **12-X-0 on the median is the union of four congruent copies of Part IV's 7-XXIX** (every `0 < f ≤ 1/2`, height `2 L`),
+with disjoint interiors -/
+theorem goldberg12X0_median_union {f L : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hL : 0 < L) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 - 2 * f) f L L = ⋃ i, g i '' pinTri f 0 L ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri f 0 L)) (interior (g j '' pinTri f 0 L)) := by
+  sorry
+
+/-- **12-X-0 on the median fills space** (every `0 < f ≤ 1/2`) -/
+theorem goldberg12X0_median_fillsSpace {f L : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hL : 0 < L) :
+    FillsSpace (goldberg12X (1 - 2 * f) f L L) := by
+  sorry
+
+/-- **12-X with the inner point `(f, 1 - 2f, f)` on the median, every `0 < f < 1/2`, every `0 < d < L`**: 14 corners,
+12 faces, 24 edges; twelve quadrilaterals; six corners on four faces and eight on three -/
+theorem goldberg12X_median_faces {f L d : ℝ} (hf0 : 0 < f) (hf1 : f < 1 / 2) (hd : 0 < d) (hdL : d < L) :
+    FaceData (goldberg12X (1 - 2 * f) f L d) 14 12 24 [(4, 12)] [(4, 6), (3, 8)] := by
+  sorry
+
+/-- **12-X on the median is the union of four congruent copies of Part IV's 7-XXIX-1** (every `0 < f ≤ 1/2`, height `2 d`,
+gap `L - d`), with disjoint interiors -/
+theorem goldberg12X_median_union {f L d : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hd : 0 < d) (hdL : d < L) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 - 2 * f) f L d = ⋃ i, g i '' pinTri f (L - d) d ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri f (L - d) d)) (interior (g j '' pinTri f (L - d) d)) := by
+  sorry
+
+/-- **12-X on the median fills space** (every `0 < f ≤ 1/2`, every `0 < d < L`) -/
+theorem goldberg12X_median_fillsSpace {f L d : ℝ} (hf0 : 0 < f) (hf1 : f ≤ 1 / 2) (hd : 0 < d) (hdL : d < L) :
+    FillsSpace (goldberg12X (1 - 2 * f) f L d) := by
   sorry
 
 end Dodecahedra
