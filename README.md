@@ -23,7 +23,7 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 
 ## The result
 
-15 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
+21 theorems in `Challenge.lean` (statements, `sorry`) and `Solution.lean` (proofs from the library):
 
 - `goldberg12Honey_eqCaps_fillsSpace`: 12-II, 12-III, 12-VII with centred caps of equal rise, and their -0 forms (`H = 0`).
 - `goldberg12Honey_eqCaps_image`: the same cells: every invertible linear image.
@@ -40,19 +40,23 @@ Author and maintainer: DICTO. The Lean code was written with an AI agent (Claude
 - `goldberg12VI0_image`: the same: every invertible linear image.
 - `goldberg12VIII_fillsSpace`: 12-VIII: the half of the truncated octahedron by the plane through the 4-fold axis with normal `(-t, 1, 0)`, every `t`.
 - `goldberg12IX_fillsSpace`: 12-IX: the third of 16-I between half-planes at 120 degrees from its 3-fold axis, every `t`.
+- `goldberg12X0_faces`, `goldberg12X_faces`: 12-X-0 and 12-X (inner point `(1/4, 1/2, 1/4)`; 12-X with `d/L = 2/3`), every height: corners, faces, edges and Goldberg's face and corner counts.
+- `goldberg12X0_union`, `goldberg12X_union`: each is the union of four congruent copies of Part IV's 7-XXIX (12-X-0) or 7-XXIX-1 (12-X), with disjoint interiors.
+- `goldberg12X0_fillsSpace`, `goldberg12X_fillsSpace`: each fills space.
 
 New modules: `Statement7.lean` (definitions), `P7Zono.lean` (12-IV: slabs, lattice gap, volume by four parallelepipeds),
-`P7Halves.lean` (12-VIII, 12-IX), `P7Bee.lean` (12-VI, 12-VI-0), `P7Honey.lean` (honeycomb cells, central halves, 12-V).
+`P7Halves.lean` (12-VIII, 12-IX), `P7Bee.lean` (12-VI, 12-VI-0), `P7Honey.lean` (honeycomb cells, central halves, 12-V), `P7Type3.lean` (a body kept by two perpendicular mirrors is the union of four quadrants; transfer by a linear map), `P7XFrame.lean` (the cube frame, where every corner and motion of 12-X is rational, and its map to the frame of the statements), `P7XCert0.lean`, `P7XCert1.lean` (tiling certificates), `P7XCut0.lean`, `P7XCut1.lean` (the union in the cube frame by two hull cuts), `P7XFace0.lean`, `P7XFace1.lean` (face data), `P7X0.lean`, `P7X1.lean` (12-X-0 and 12-X in the frame of the statements), `P7XControl.lean` (control: the four pieces with the wrong gap `H/4` give a certificate that fails).
 
 ## Not formalised
 
-12-I (the cube capped by square pyramids on two opposite faces: not taken up in this entry); the honeycomb cells 12-II, 12-III, 12-VII and their -0 forms whose caps cross off the centre of the parallelogram (the Python study allows them; no tiling is proved, in Lean or in Python), and the -0 forms (H = 0) with unequal caps (the library's unequal-caps tiling needs a prism of positive height); 12-V with unequal caps and 12-V-0 (the library's trapezoid family has equal caps; one 12-V-0 member is proved in the Part V library, which is a separate copy of the Part IV library and is not carried here); 12-X and 12-X-0 (the union of four 7-XXIX or 7-XXIX-1 pieces: their grouping lives in the pinwheel arrangement with mirrored layers, which is checked in Python only; Lean needs a mirrored-layer pinwheel tiling, a lemma that a tiling whose tiles fall into groups of four gives a tiling by the unions, and a certificate that the union of the four hulls is the hull of its fourteen corners); the face counts and face kinds of every piece (exact Python checks of the study, newtypes_check.py and the per-symbol scripts); the identification of each rebuilt solid with Goldberg's drawing (drawing fits of the study); the ranges of the parameters for which a piece has exactly twelve faces (the theorems hold for every member of the stated families; the extra members are other convex solids); whether Goldberg's list is complete (open).
+12-I (the cube capped by square pyramids on two opposite faces: not taken up in this entry); the honeycomb cells 12-II, 12-III, 12-VII and their -0 forms whose caps cross off the centre of the parallelogram (the Python study allows them; no tiling is proved, in Lean or in Python), and the -0 forms (H = 0) with unequal caps (the library's unequal-caps tiling needs a prism of positive height); 12-V with unequal caps and 12-V-0 (the library's trapezoid family has equal caps; one 12-V-0 member is proved in the Part V library, which is a separate copy of the Part IV library and is not carried here); 12-X and 12-X-0 with other inner points or other ratios d/L (the theorems cover Goldberg's drawn inner point (1/4, 1/2, 1/4) at every height: 12-X-0, and 12-X with d/L = 2/3, the members that are unions of four copies of Part IV's 7-XXIX or 7-XXIX-1 at f = 1/4); the face counts and face kinds of every piece other than 12-X and 12-X-0 (exact Python checks of the study, newtypes_check.py and the per-symbol scripts); the identification of each rebuilt solid with Goldberg's drawing (drawing fits of the study); the ranges of the parameters for which a piece has exactly twelve faces (the theorems hold for every member of the stated families; the extra members are other convex solids); whether Goldberg's list is complete (open).
 
 ## Checking
 
 `lake build` builds the library, `Challenge` and `Solution`; `python3 scripts/compare_statements.py Challenge.lean
 Solution.lean .` checks that the statements agree word for word and that the definitions block is the library's; the
 comparator (`comparator.json`) is the final judge. Every theorem depends only on `propext`, `Classical.choice` and
-`Quot.sound`.
+`Quot.sound`. `lake env lean scripts/Axioms.lean > axioms.txt` regenerates the axioms log `axioms.txt` (every compared
+theorem and the controls).
 
 Submission, when the author decides: <https://submit.palomar-registry.org/>.

@@ -7,6 +7,8 @@ public import GoldbergRevisited.P7Zono
 public import GoldbergRevisited.P7Halves
 public import GoldbergRevisited.P7Bee
 public import GoldbergRevisited.P7Honey
+public import GoldbergRevisited.P7X0
+public import GoldbergRevisited.P7X1
 
 @[expose] public section
 
@@ -14,7 +16,7 @@ public import GoldbergRevisited.P7Honey
 # Goldberg Revisited, Part VII: Goldberg's space-filling dodecahedra fill space (proofs)
 
 Each theorem of `Challenge.lean`, stated word for word, proved from the library (`GoldbergRevisited/P7Zono.lean`,
-`P7Halves.lean`, `P7Bee.lean`, `P7Honey.lean`, the Part VI module `P6Bee0.lean` and the Part IV modules they import). The
+`P7Halves.lean`, `P7Bee.lean`, `P7Honey.lean`, `P7X0.lean`, `P7X1.lean`, the Part VI module `P6Bee0.lean` and the Part IV modules they import). The
 definitions of `Challenge.lean` are those of `GoldbergRevisited/Statement.lean` (Parts I and II) and
 `GoldbergRevisited/Statement7.lean` (Part VII), word for word.
 -/
@@ -78,6 +80,31 @@ theorem goldberg12VIII_fillsSpace (t : ℝ) : FillsSpace (goldberg12VIII t) := b
 
 theorem goldberg12IX_fillsSpace (t : ℝ) : FillsSpace (goldberg12IX t) := by
   exact _root_.GoldbergRevisited.goldberg12IX_fillsSpace t
+
+theorem goldberg12X0_faces {H : ℝ} (hH : 0 < H) :
+    FaceData (goldberg12X (1 / 2) (1 / 4) H H) 11 12 21 [(4, 6), (3, 6)] [(4, 9), (3, 2)] := by
+  exact _root_.GoldbergRevisited.goldberg12X0_faces hH
+
+theorem goldberg12X0_union {H : ℝ} (hH : 0 < H) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 / 2) (1 / 4) H H = ⋃ i, g i '' pinTri (1 / 4) 0 H ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri (1 / 4) 0 H)) (interior (g j '' pinTri (1 / 4) 0 H)) := by
+  exact _root_.GoldbergRevisited.goldberg12X0_union hH
+
+theorem goldberg12X0_fillsSpace {H : ℝ} (hH : 0 < H) : FillsSpace (goldberg12X (1 / 2) (1 / 4) H H) := by
+  exact _root_.GoldbergRevisited.goldberg12X0_fillsSpace hH
+
+theorem goldberg12X_faces {H : ℝ} (hH : 0 < H) :
+    FaceData (goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H) 14 12 24 [(4, 12)] [(4, 6), (3, 8)] := by
+  exact _root_.GoldbergRevisited.goldberg12X_faces hH
+
+theorem goldberg12X_union {H : ℝ} (hH : 0 < H) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H = ⋃ i, g i '' pinTri (1 / 4) (H / 2) H ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri (1 / 4) (H / 2) H))
+        (interior (g j '' pinTri (1 / 4) (H / 2) H)) := by
+  exact _root_.GoldbergRevisited.goldberg12X_union hH
+
+theorem goldberg12X_fillsSpace {H : ℝ} (hH : 0 < H) : FillsSpace (goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H) := by
+  exact _root_.GoldbergRevisited.goldberg12X_fillsSpace hH
 
 end Dodecahedra
 

@@ -15,7 +15,9 @@ cut off by planes through its centre, rebuilt from Goldberg's constructions (def
 `GoldbergRevisited.Dodecahedra` below). Families are stated for every member the proof covers: the honeycomb cells 12-II,
 12-III, 12-VII over every parallelogram with centred caps (equal caps also for the -0 forms), 12-IV (every lengthening of a
 zone of the rhombic dodecahedron, and every zonotope of four segments in general position), 12-V with equal caps, 12-VI and
-12-VI-0 (with every linear image), and the half 12-VIII and the third 12-IX for every plane of their families. The
+12-VI-0 (with every linear image), and the half 12-VIII and the third 12-IX for every plane of their families. 12-X-0 and 12-X (Goldberg's reduced and
+modified type-3 hexagonal prisms) are stated at his drawn inner point `(1/4, 1/2, 1/4)` for every height (12-X with
+`d/L = 2/3`): their face data, each as the union of four congruent copies of Part IV's piece `pinTri`, and filling space. The
 definitions block begins with the Part I and Part II definitions, unchanged, because the statements use `Space`,
 `FillsSpace` and helpers from them.
 -/
@@ -438,6 +440,62 @@ def goldberg12IX (t : ℝ) : Set Space :=
   cell16 ∩ {z | 0 ≤ (nr 3 * t - 1) * z 0 + (-(nr 3 * t) - 1) * z 1 + nr 2 * z 2} ∩
     {z | 0 ≤ (nr 3 * t + 1) * z 0 + (-nr 2) * z 1 + (1 - nr 3 * t) * z 2}
 
+/-! ## 12-X and 12-X-0: the modified type-3 hexagonal prisms -/
+
+/-- the point with barycentric weights `(1 - w₂ - w₃, w₂, w₃)` in the equilateral triangle `E₁ = (0, 0)`, `E₂ = (1, 0)`,
+`E₃ = (1/2, -√3/2)`, at height `z` -/
+noncomputable def triPt (w₂ w₃ z : ℝ) : Space := pt ![w₂ + w₃ / nr 2, -(√(nr 3) * w₃ / nr 2), z]
+
+/-- the fourteen corners of the modified type-3 hexagonal prism (`p7_x.py`, `solid(P, L, d)`): the triangle corners `E₁, E₂, E₃`
+at `±L`; the reflections `O₁₂, O₂₃, O₃₁` of the point `P = (1 - b - c, b, c)` inside the triangle in the sides (barycentric
+`(a + c, b + c, -c)`, `(-a, b + a, c + a)`, `(a + b, -b, c + b)`, `a = 1 - b - c`) at `±(L - d)`; `P` at `±(L + d)` -/
+def type3Pts (b c L d : ℝ) : Set Space :=
+  {triPt 0 0 L, triPt 1 0 L, triPt 0 1 L, triPt 0 0 (-L), triPt 1 0 (-L), triPt 0 1 (-L),
+    triPt (b + c) (-c) (L - d), triPt (1 - c) (1 - b) (L - d), triPt (-b) (c + b) (L - d),
+    triPt (b + c) (-c) (-(L - d)), triPt (1 - c) (1 - b) (-(L - d)), triPt (-b) (c + b) (-(L - d)),
+    triPt b c (L + d), triPt b c (-(L + d))}
+
+/-- **Goldberg's 12-X** (`0 < d < L`) **and 12-X-0** (`d = L`), the modified type-3 hexagonal prism and the reduced one: the
+prism over Kershner's type-3 hexagon `E₁ O₁₂ E₂ O₂₃ E₃ O₃₁`, each cap the three kites `P Eᵢ Oᵢⱼ Eⱼ`, the bottom the mirror image -/
+def goldberg12X (b c L d : ℝ) : Set Space := convexHull ℝ (type3Pts b c L d)
+
+/-- the corners of Part III's triangular pinwheel piece as Part IV states it (`Hepta7XXIX.lean`, `pin3HPts f g H`) -/
+def pinTriPts (f g H : ℝ) : Set Space :=
+  {pt ![1 - nr 3 * f / nr 2, √(nr 3) * f / nr 2, -H],
+    pt ![nr 3 * f / nr 2 - 1 / nr 2, √(nr 3) * f / nr 2 - √(nr 3) / nr 2, -H], pt ![0, 0, 0], pt ![1, 0, 0],
+    pt ![1 - nr 3 * f / nr 2, -(√(nr 3) * f / nr 2), H], pt ![1, 0, -H - g],
+    pt ![1 - nr 3 * f / nr 2, √(nr 3) * f / nr 2, -H - g],
+    pt ![nr 3 * f / nr 2 - 1 / nr 2, √(nr 3) * f / nr 2 - √(nr 3) / nr 2, -H - g], pt ![0, 0, -H - g]}
+
+/-- **Part IV's 7-XXIX** (`g = 0`) **and 7-XXIX-1** (`g > 0`): a sixth of the equilateral triangular prism of circumradius 1
+and height `2 H` cut by the pinwheel at fraction `f`, with the quadrilateral prism of length `g` under its base (`pin3H f g H`) -/
+def pinTri (f g H : ℝ) : Set Space := convexHull ℝ (pinTriPts f g H)
+
+/-- the dot product `n · v` -/
+def dot3 (n v : Space) : ℝ := n 0 * v 0 + n 1 * v 1 + n 2 * v 2
+
+/-- **face data** (Part IV's `Octahedra.FaceData`, with `dot3` for the scalar product): `P` is the convex hull of `nv` distinct
+corners `V i`; the `nf` planes `(N j).1 · z = (N j).2` have every corner on the side `≤`; `I i j` says exactly which corners lie
+on which plane; each plane carries three corners that are not on a line (a face), each corner lies on at least three planes (a
+vertex), and distinct planes carry distinct corner sets. An edge is a pair of planes sharing two corners: there are `ne`, and
+`nv - ne + nf = 2`. `fs` lists `(k, number of faces with k corners)` and `vs` lists `(k, number of corners on k faces)`, each
+complete; read from the largest `k` down, these are Goldberg's face-vertex formula. -/
+def FaceData (P : Set Space) (nv nf ne : ℕ) (fs vs : List (ℕ × ℕ)) : Prop :=
+  ∃ (V : Fin nv → Space) (N : Fin nf → Space × ℝ) (I : Fin nv → Fin nf → Bool),
+    P = convexHull ℝ (Set.range V) ∧ Function.Injective V ∧
+    (∀ i j, dot3 (N j).1 (V i) ≤ (N j).2) ∧
+    (∀ i j, dot3 (N j).1 (V i) = (N j).2 ↔ I i j = true) ∧
+    (∀ j, (N j).1 ≠ 0) ∧
+    (∀ j, ∃ a b c, I a j = true ∧ I b j = true ∧ I c j = true ∧ LinearIndependent ℝ ![V b - V a, V c - V a]) ∧
+    (∀ i, 3 ≤ (Finset.univ.filter fun j => I i j = true).card) ∧
+    (∀ j k, j ≠ k → ∃ i, I i j ≠ I i k) ∧
+    (Finset.univ.filter fun p : Fin nf × Fin nf =>
+      p.1 < p.2 ∧ 2 ≤ (Finset.univ.filter fun i => I i p.1 = true ∧ I i p.2 = true).card).card = ne ∧
+    nv + nf = ne + 2 ∧
+    (∀ q ∈ fs, (Finset.univ.filter fun j => (Finset.univ.filter fun i => I i j = true).card = q.1).card = q.2) ∧
+    (∀ q ∈ vs, (Finset.univ.filter fun i => (Finset.univ.filter fun j => I i j = true).card = q.1).card = q.2) ∧
+    (fs.map Prod.snd).sum = nf ∧ (vs.map Prod.snd).sum = nv
+
 end Dodecahedra
 
 -- END DEFINITIONS
@@ -511,6 +569,40 @@ theorem goldberg12VIII_fillsSpace (t : ℝ) : FillsSpace (goldberg12VIII t) := b
 
 /-- **12-IX: the third of 16-I between half-planes at 120 degrees from its 3-fold axis, every `t`** -/
 theorem goldberg12IX_fillsSpace (t : ℝ) : FillsSpace (goldberg12IX t) := by
+  sorry
+
+/-- **12-X-0** (Goldberg's reduced modified type-3 hexagonal prism, inner point `(1/4, 1/2, 1/4)`, every height): 11 corners,
+12 faces, 21 edges; six quadrilaterals and six triangles; nine corners on four faces and two on three -/
+theorem goldberg12X0_faces {H : ℝ} (hH : 0 < H) :
+    FaceData (goldberg12X (1 / 2) (1 / 4) H H) 11 12 21 [(4, 6), (3, 6)] [(4, 9), (3, 2)] := by
+  sorry
+
+/-- **12-X-0 is the union of four congruent copies of Part IV's 7-XXIX** (`f = 1/4`, height `2 H`), with disjoint interiors -/
+theorem goldberg12X0_union {H : ℝ} (hH : 0 < H) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 / 2) (1 / 4) H H = ⋃ i, g i '' pinTri (1 / 4) 0 H ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri (1 / 4) 0 H)) (interior (g j '' pinTri (1 / 4) 0 H)) := by
+  sorry
+
+/-- **12-X-0 fills space** -/
+theorem goldberg12X0_fillsSpace {H : ℝ} (hH : 0 < H) : FillsSpace (goldberg12X (1 / 2) (1 / 4) H H) := by
+  sorry
+
+/-- **12-X** (Goldberg's modified type-3 hexagonal prism, inner point `(1/4, 1/2, 1/4)`, `d / L = 2/3`, every height): 14
+corners, 12 faces, 24 edges; twelve quadrilaterals; six corners on four faces and eight on three -/
+theorem goldberg12X_faces {H : ℝ} (hH : 0 < H) :
+    FaceData (goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H) 14 12 24 [(4, 12)] [(4, 6), (3, 8)] := by
+  sorry
+
+/-- **12-X is the union of four congruent copies of Part IV's 7-XXIX-1** (`f = 1/4`, height `2 H`, gap `H / 2`), with
+disjoint interiors -/
+theorem goldberg12X_union {H : ℝ} (hH : 0 < H) :
+    ∃ g : Fin 4 → Space ≃ᵃⁱ[ℝ] Space, goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H = ⋃ i, g i '' pinTri (1 / 4) (H / 2) H ∧
+      Pairwise fun i j => Disjoint (interior (g i '' pinTri (1 / 4) (H / 2) H))
+        (interior (g j '' pinTri (1 / 4) (H / 2) H)) := by
+  sorry
+
+/-- **12-X fills space** -/
+theorem goldberg12X_fillsSpace {H : ℝ} (hH : 0 < H) : FillsSpace (goldberg12X (1 / 2) (1 / 4) (3 * H / 2) H) := by
   sorry
 
 end Dodecahedra

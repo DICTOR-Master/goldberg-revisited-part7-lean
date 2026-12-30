@@ -14,3 +14,14 @@ public import GoldbergRevisited.P7Zono
 public import GoldbergRevisited.P7Halves
 public import GoldbergRevisited.P7Bee
 public import GoldbergRevisited.P7Honey
+public import GoldbergRevisited.P7Type3
+public import GoldbergRevisited.P7XFrame
+public import GoldbergRevisited.P7XCert0
+public import GoldbergRevisited.P7XCert1
+public import GoldbergRevisited.P7XControl
+public import GoldbergRevisited.P7XCut0
+public import GoldbergRevisited.P7XCut1
+public import GoldbergRevisited.P7XFace0
+public import GoldbergRevisited.P7XFace1
+public import GoldbergRevisited.P7X0
+public import GoldbergRevisited.P7X1

@@ -16,7 +16,13 @@
     "GoldbergRevisited.Dodecahedra.goldberg12VI0_fillsSpace",
     "GoldbergRevisited.Dodecahedra.goldberg12VI0_image",
     "GoldbergRevisited.Dodecahedra.goldberg12VIII_fillsSpace",
-    "GoldbergRevisited.Dodecahedra.goldberg12IX_fillsSpace"
+    "GoldbergRevisited.Dodecahedra.goldberg12IX_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12X0_faces",
+    "GoldbergRevisited.Dodecahedra.goldberg12X0_union",
+    "GoldbergRevisited.Dodecahedra.goldberg12X0_fillsSpace",
+    "GoldbergRevisited.Dodecahedra.goldberg12X_faces",
+    "GoldbergRevisited.Dodecahedra.goldberg12X_union",
+    "GoldbergRevisited.Dodecahedra.goldberg12X_fillsSpace"
   ],
   "definition_names": [],
   "permitted_axioms": [
